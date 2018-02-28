@@ -40,6 +40,7 @@ PKG_MOD_AVAILABLE:= \
 	dnskey \
 	drbg \
 	eap-dynamic \
+	eap-gtc \
 	eap-identity \
 	eap-md5 \
 	$(if $(CONFIG_STRONGSWAN_INCLUDE_INSECURE),eap-mschapv2,) \
@@ -164,6 +165,7 @@ $(call Package/strongswan/Default)
 	+strongswan-mod-dnskey \
 	+strongswan-mod-drbg \
 	+strongswan-mod-eap-dynamic \
+	+strongswan-mod-eap-gtc \
 	+strongswan-mod-eap-identity \
 	+strongswan-mod-eap-md5 \
 	+STRONGSWAN_INCLUDE_INSECURE:strongswan-mod-eap-mschapv2 \
@@ -600,6 +602,7 @@ $(eval $(call BuildPlugin,dhcp,DHCP based attribute provider,))
 $(eval $(call BuildPlugin,dnskey,DNS RR key decoding,))
 $(eval $(call BuildPlugin,drbg,Deterministic random bit generator,,))
 $(eval $(call BuildPlugin,eap-dynamic,EAP dynamic selector,))
+$(eval $(call BuildPlugin,eap-gtc,EAP GTC auth,))
 $(eval $(call BuildPlugin,eap-identity,EAP identity helper,))
 $(eval $(call BuildPlugin,eap-md5,EAP MD5 (CHAP) EAP auth,))
 $(eval $(call BuildPlugin,eap-mschapv2,EAP MS-CHAPv2 EAP auth,+strongswan-mod-md4 +strongswan-mod-des))
